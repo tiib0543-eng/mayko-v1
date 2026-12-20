@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="MAYKO V1">
+<title>MAYKO V1</title>
+<style>
+:root{color-scheme:dark;--red:#ff2525;--bg:#090909;--panel:#151515;--muted:#a8a8a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#451010 0,transparent 45%),var(--bg);color:#fff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:520px;margin:auto;padding:26px 18px calc(30px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:22px 0 25px}.crown{font-size:48px;color:var(--red);filter:drop-shadow(0 0 12px #f22)}
+h1{font-size:38px;letter-spacing:3px;margin:5px 0;color:#fff;text-shadow:0 0 16px #f22}
+.sub{color:#aaa;letter-spacing:4px;font-size:11px}
+.panel{border:1px solid #6c1717;border-radius:20px;background:linear-gradient(145deg,#191919,#090909);box-shadow:0 0 25px #a10c0c33;padding:18px}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #512020;padding-bottom:14px;margin-bottom:4px}
+.top strong{font-size:19px}.version{background:#430c0c;color:#ff4545;border:1px solid #9c2020;border-radius:20px;padding:6px 12px;font-weight:700}
+.item{display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #292929;gap:12px}
+.item:last-of-type{border:0}.desc b{display:block;font-size:15px}.desc small{color:var(--muted);font-size:12px}
+.switch{appearance:none;width:52px;height:30px;border-radius:30px;background:#484848;position:relative;flex:none;transition:.2s}
+.switch:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
+.switch:checked{background:var(--red)}.switch:checked:before{transform:translateX(22px)}
+.actions{display:flex;gap:10px;margin-top:18px}.btn{border:1px solid var(--red);background:#171010;color:white;border-radius:12px;padding:14px 10px;font-weight:700;flex:1}
+.btn.primary{background:linear-gradient(135deg,#ff3030,#a90000);border:0}
+.status{margin-top:16px;border:1px solid #542020;border-radius:12px;padding:13px;font-size:13px;color:#ddd}
+.status span{color:#4be08b}.note{font-size:12px;line-height:1.5;color:#999;text-align:center;margin:18px 8px}
+</style>
+</head>
+<body><main>
+<header><div class="crown">♛</div><h1>MAYKO V1</h1><div class="sub">GAMING RED EDITION</div></header>
+<section class="panel">
+<div class="top"><strong>MENU PRINCIPAL</strong><span class="version">V1.0</span></div>
+<label class="item"><span class="desc"><b>Interface personnalisée</b><small>Apparence de la maquette</small></span><input class="switch" type="checkbox" checked></label>
+<label class="item"><span class="desc"><b>Journal de diagnostic</b><small>Afficher les événements de démonstration</small></span><input class="switch" type="checkbox"></label>
+<label class="item"><span class="desc"><b>Mode performance</b><small>Indicateur visuel uniquement</small></span><input class="switch" type="checkbox"></label>
+<label class="item"><span class="desc"><b>Mode RP avancé</b><small>Réglage fictif de démonstration</small></span><input class="switch" type="checkbox"></label>
+<div class="actions"><button class="btn" id="reset">Réinitialiser</button><button class="btn primary" id="activate">Lancer le diagnostic</button></div>
+<div class="status" id="status">Statut : <span>Prêt</span><br>Diagnostic : en attente</div>
+</section>
+<p class="note">MAYKO V1 est une maquette indépendante. Elle ne modifie pas One State RP, n'interagit pas avec son anti-cheat et ne donne aucun avantage en jeu.</p>
+</main>
+<script>
+const switches=[...document.querySelectorAll('.switch')], status=document.getElementById('status');
+document.getElementById('reset').onclick=()=>{switches.forEach((s,i)=>s.checked=i===0);status.innerHTML='Statut : <span>Prêt</span><br>Diagnostic : en attente'};
+document.getElementById('activate').onclick=()=>{const n=switches.filter(s=>s.checked).length;status.innerHTML='Statut : <span>Diagnostic terminé</span><br>Options de démonstration activées : '+n};
+</script></body></html>
